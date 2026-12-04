@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background: linear-gradient(180deg, #eef6ff 0%, #f8f5ff 52%, #fff8f3 100%);
+    background-attachment: fixed;
+    color: #0f172a;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(4deg);
+  }
+}
+
+@keyframes floatDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-3deg);
+  }
+  50% {
+    transform: translate3d(6px, -14px, 0) rotate(6deg);
+  }
+}
+
+@keyframes noteRise {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.75) rotate(-8deg);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-76px) scale(1.15) rotate(12deg);
+  }
+}
+
+@keyframes confettiPop {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(0.6) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--tx, 0px), var(--ty, -65px), 0) scale(1) rotate(var(--rot, 160deg));
+  }
+}
+
+@keyframes softPulseGlow {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes soundRing {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.85);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.45);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 4.5s ease-in-out infinite;
+}
+
+.animate-float-drift {
+  animation: floatDrift 5.5s ease-in-out infinite;
+}
+
+.animate-note-rise {
+  animation: noteRise 1.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-confetti-pop {
+  animation: confettiPop 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-soft-glow {
+  animation: softPulseGlow 4s ease-in-out infinite;
+}
+
+.animate-sound-ring {
+  animation: soundRing 2.6s ease-out infinite;
+}
+
+.game-btn-3d {
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 150ms cubic-bezier(0.16, 1, 0.3, 1), filter 150ms ease;
+}
+
+.game-btn-3d:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.game-btn-3d:active:not(:disabled) {
+  transform: translateY(2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

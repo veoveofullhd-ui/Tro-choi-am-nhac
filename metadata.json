@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix Em Vui Ôn Tập Âm Nhạc 4 – Học Kì I",
+  "description": "Ứng dụng ôn tập kiến thức môn Âm nhạc lớp 4 Học kì I theo bộ sách Kết nối tri thức với cuộc sống.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
